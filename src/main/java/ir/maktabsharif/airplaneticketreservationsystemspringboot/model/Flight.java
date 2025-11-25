@@ -37,6 +37,9 @@ public class Flight implements Serializable {
     @JoinColumn(name = "fk_airline")
     private AirlineCompany airlineCompany;
 
+
+
+
     @Transient
     public String getFormattedDepartureTime() {
         if (departureTime == null) {

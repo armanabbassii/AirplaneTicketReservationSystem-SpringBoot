@@ -3,14 +3,12 @@ package ir.maktabsharif.airplaneticketreservationsystemspringboot.controller.sea
 
 import ir.maktabsharif.airplaneticketreservationsystemspringboot.dto.FlightResponseDto;
 import ir.maktabsharif.airplaneticketreservationsystemspringboot.mapper.FlightMapper;
+import ir.maktabsharif.airplaneticketreservationsystemspringboot.model.Flight;
 import ir.maktabsharif.airplaneticketreservationsystemspringboot.service.FlightService;
 import ir.maktabsharif.airplaneticketreservationsystemspringboot.service.SearchService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -23,6 +21,7 @@ public class FlightSearchController {
 
     private final SearchService searchService;
     private final FlightMapper flightMapper;
+    private final FlightService flightService;
 
     @GetMapping("/search/type")
     public ResponseEntity<List<FlightResponseDto>> searchByType(
@@ -55,5 +54,12 @@ public class FlightSearchController {
     ) {
         return ResponseEntity.ok(
                 flightMapper.toDtoList(searchService.filterByPriceAndCapacity(price, capacity)));
+    }
+
+    @GetMapping("/{flightId}")
+    public ResponseEntity<FlightResponseDto> getFlightById(
+            @PathVariable Long flightId) {
+        Flight flight = flightService.getFlightById(flightId);
+        return ResponseEntity.ok(flightMapper.toDto(flight));
     }
 }

@@ -1,7 +1,0 @@
-package ir.maktabsharif.airplaneticketreservationsystemspringboot.repository;
-
-
-import org.springframework.data.jpa.repository.JpaRepository;
-
-//public interface Purchase extends JpaRepository<Purchase, Long> {
-//}

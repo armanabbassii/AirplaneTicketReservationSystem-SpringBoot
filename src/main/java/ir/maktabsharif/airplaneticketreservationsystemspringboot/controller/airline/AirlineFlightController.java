@@ -50,6 +50,11 @@ public class AirlineFlightController {
         List<FlightResponseDto> response = flightMapper.toDtoList(flightList);
         return ResponseEntity.ok(response);
     }
+    @GetMapping("/{flightId}")
+    public ResponseEntity<FlightResponseDto> getFlightDetails(@PathVariable Long flightId) {
+        Flight flight = flightService.getFlightById(flightId);
+        return ResponseEntity.ok(flightMapper.toDto(flight));
+    }
 }
 
 

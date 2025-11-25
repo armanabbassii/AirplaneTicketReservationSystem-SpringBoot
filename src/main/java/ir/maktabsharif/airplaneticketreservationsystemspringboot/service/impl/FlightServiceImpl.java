@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+
 @Service
 public class FlightServiceImpl implements FlightService {
     private final FlightRepository flightRepository;
@@ -56,16 +57,23 @@ public class FlightServiceImpl implements FlightService {
 
     @Override
     public List<Flight> getFlightsByAirline(Long airlineId) {
-AirlineCompany airlineCompany = airlineRepository.findById(airlineId)
-        .orElseThrow(()-> new RuntimeException("airline not found"));
-return flightRepository.getFlightsByAirline(airlineId);
+        AirlineCompany airlineCompany = airlineRepository.findById(airlineId)
+                .orElseThrow(() -> new RuntimeException("airline not found"));
+        return flightRepository.getFlightsByAirline(airlineId);
 
+    }
+
+    @Override
+    public Flight getFlightById(Long flightId) {
+        return flightRepository.findById(flightId)
+                .orElseThrow(() -> new RuntimeException("flight not found"));
     }
 
     @Override
     public List<Flight> searchFlights(String departure, String destination) {
         return flightRepository.searchFlights(departure, destination);
     }
+
     @Override
     public Flight addFlight(Long airlineId, FlightCreateDto dto) {
         AirlineCompany airlineCompany = airlineRepository.findById(airlineId)

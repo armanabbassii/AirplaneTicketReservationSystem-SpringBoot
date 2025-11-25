@@ -9,9 +9,7 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface FlightService extends BaseService<Flight, Long> {
-//    List<Flight> findByDepartureCityContainingAndDestinationCityContaining(
-//            String departureCity,
-//            String destinationCity);
+
 
     @Query("SELECT f FROM Flight f WHERE " +
             "f.departureCity LIKE %:departure% AND " +
@@ -36,5 +34,6 @@ public interface FlightService extends BaseService<Flight, Long> {
 
     Flight addFlight(Long airlineId, FlightCreateDto dto);
      List<Flight> getFlightsByAirline(Long airlineId);
+     Flight getFlightById(Long flightId);
 
 }
