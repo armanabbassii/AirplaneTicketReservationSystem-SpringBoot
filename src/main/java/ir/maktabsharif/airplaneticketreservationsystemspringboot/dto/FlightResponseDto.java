@@ -12,5 +12,5 @@ public record FlightResponseDto(
         Double price,
         Integer totalSeats,
         Integer availableSeats,
-        String aircraftType) {
+        String type) {
 }

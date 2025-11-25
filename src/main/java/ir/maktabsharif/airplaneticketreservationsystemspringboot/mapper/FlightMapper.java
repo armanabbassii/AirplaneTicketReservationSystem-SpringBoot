@@ -20,7 +20,7 @@ public class FlightMapper {
                 .price(dto.price())
                 .totalSeats(dto.totalSeats())
                 .availableSeats(dto.totalSeats())
-                .aircraftType(dto.aircraftType())
+                .type(dto.type())
                 .airlineCompany(airlineCompany)
                 .build();
         return flight;
@@ -37,7 +37,7 @@ public class FlightMapper {
                 flight.getPrice(),
                 flight.getTotalSeats(),
                 flight.getAvailableSeats(),
-                flight.getAircraftType()
+                flight.getType()
         );
     }
 

@@ -9,5 +9,5 @@ public record FlightCreateDto(String flightNumber,
                               LocalDateTime arrivalTime,
                               Double price,
                               Integer totalSeats,
-                              String aircraftType) {
+                              String type) {
 }

@@ -37,7 +37,7 @@ public class AirlineFlightController {
                 flight.getPrice(),
                 flight.getTotalSeats(),
                 flight.getAvailableSeats(),
-                flight.getAircraftType()
+                flight.getType()
         );
         return ResponseEntity.status(HttpStatus.CREATED).body(flightResponseDto);
     }

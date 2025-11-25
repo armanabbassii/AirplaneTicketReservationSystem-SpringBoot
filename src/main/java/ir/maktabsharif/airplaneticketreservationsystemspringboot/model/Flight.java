@@ -28,7 +28,7 @@ public class Flight implements Serializable {
 
     private Integer totalSeats;
     private Integer availableSeats;
-    private String aircraftType;
+    private String type;
 
     @Enumerated(EnumType.STRING)
     FlightStatus ticketStatus;
